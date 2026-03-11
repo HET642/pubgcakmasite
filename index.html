@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUBG MOBILE | pubgcakmasite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #0b0b0b; color: #ffffff; font-family: 'Oswald', sans-serif; overflow-x: hidden; }
+
+        /* Üst Menü */
+        nav {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            background: rgba(0, 0, 0, 0.95); display: flex; align-items: center; 
+            justify-content: space-between; padding: 0 4%; border-bottom: 2px solid #ffb400; z-index: 1000;
+        }
+        .nav-left { display: flex; align-items: center; gap: 20px; }
+        .logo { font-size: 22px; color: #ffb400; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+        .nav-left a { color: #fff; text-decoration: none; text-transform: uppercase; font-size: 14px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        .nav-left a:hover { color: #ffb400; }
+
+        /* Sağ Giriş Butonları */
+        .nav-right { display: flex; align-items: center; gap: 15px; }
+        .btn-login { color: #fff; cursor: pointer; font-size: 13px; text-decoration: none; }
+        .btn-register { color: #000; background: #ffb400; padding: 6px 15px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 13px; }
+
+        main { margin-top: 80px; }
+        section { display: none; padding: 60px 8%; min-height: calc(100vh - 80px); }
+        section.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Wiki ve Eşyalar Görünümü */
+        .wiki-box { background: #111; padding: 25px; border-left: 4px solid #ffb400; margin-bottom: 20px; border-radius: 4px; }
+        .wiki-box h3 { color: #ffb400; margin-bottom: 10px; }
+        .item-title { color: #ffb400; font-size: 24px; margin: 40px 0 20px; border-left: 5px solid #ffb400; padding-left: 15px; text-transform: uppercase; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+        .card { background: #1a1a1a; border: 1px solid #333; padding: 15px; text-align: center; border-radius: 4px; transition: 0.3s; }
+        .card:hover { border-color: #ffb400; transform: translateY(-5px); }
+
+        /* Rapor Formu */
+        .report-container { max-width: 500px; margin: 0 auto; background: #1a1a1a; padding: 40px; border-top: 5px solid #ff4444; border-radius: 8px; }
+        .report-container input, .report-container select { 
+            width: 100%; padding: 15px; margin: 15px 0; background: #222; border: 1px solid #444; color: #fff; font-family: 'Oswald'; font-size: 16px;
+        }
+        .report-btn { 
+            width: 100%; padding: 15px; background: #ff4444; color: #fff; border: none; font-weight: bold; cursor: pointer; text-transform: uppercase; font-size: 16px; transition: 0.3s;
+        }
+        .report-btn:hover { background: #cc0000; }
+
+        /* Modal (GİRİŞ/KAYIT) - İSTEDİĞİN DÜZELTME */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 2000;
+        }
+        .modal-box { background: #1a1a1a; padding: 35px; width: 350px; border-top: 4px solid #ffb400; border-radius: 4px; }
+        .modal-box input { width: 100%; padding: 12px; margin: 10px 0; background: #222; border: 1px solid #444; color: #fff; }
+        .modal-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; }
+        
+        /* Sol Altta Çarpı */
+        .close-x { font-size: 40px; color: #666; cursor: pointer; line-height: 1; transition: 0.3s; }
+        .close-x:hover { color: #ffb400; }
+        /* Sağ Altta Tamam */
+        .submit-btn { background: #ffb400; color: #000; border: none; padding: 10px 25px; font-weight: bold; cursor: pointer; text-transform: uppercase; font-family: 'Oswald'; }
+
+        footer { padding: 30px; text-align: center; border-top: 1px solid #222; color: #555; font-size: 12px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <div class="logo" onclick="showSection('home')">pubgcakmasite</div>
+            <a onclick="showSection('home')">ANA SAYFA</a>
+            <a onclick="showSection('wiki')">WİKİ</a>
+            <a onclick="showSection('items')">EŞYALAR</a>
+            <a onclick="showSection('report')" style="color:#ff4444;">RAPOR</a> </div>
+        <div class="nav-right">
+            <span class="btn-login" onclick="openModal('login')">GİRİŞ YAP</span>
+            <span class="btn-register" onclick="openModal('signup')">KAYIT OL</span>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="active" style="text-align:center; padding-top:120px;">
+            <h1 style="font-size: 60px; letter-spacing: 3px;">PUBG CAKMA SITE</h1>
+            <p style="color:#ffb400; font-size: 24px; margin-top: 10px;">9 SANİYEDE YAYINLANAN DÜNYA REKORU PORTAL</p>
+        </section>
+
+        <section id="wiki">
+            <h2 style="text-align:center; color:#ffb400; margin-bottom:40px; font-size: 35px;">OYUN REHBERİ</h2>
+            <div class="wiki-box">
+                <h3>Oyunun Amacı</h3>
+                <p>100 oyuncu içinde hayatta kalan son kişi veya takım olmak. Strateji kur, ekipman topla ve mavi alana dikkat et!</p>
+            </div>
+            <div class="wiki-box">
+                <h3>Mavi Alan Mekaniği</h3>
+                <p>Güvenli bölge (Beyaz Çember) dışında kalırsan canın azalır. Oyun ilerledikçe alan daha hızlı ve daha çok vurur.</p>
+            </div>
+        </section>
+
+        <section id="items">
+            <h2 style="text-align:center; color:#ffb400; font-size: 35px;">TÜM EKİPMANLAR</h2>
+            
+            <div class="item-title">Keskin Nişancılar</div>
+            <div class="grid">
+                <div class="card">AWM</div><div class="card">M24</div><div class="card">KAR98K</div><div class="card">AMR</div>
+            </div>
+
+            <div class="item-title">Saldırı Tüfekleri</div>
+            <div class="grid">
+                <div class="card">M416</div><div class="card">AKM</div><div class="card">SCAR-L</div><div class="card">GROZA</div>
+            </div>
+
+            <div class="item-title">Zırh & Sağlık</div>
+            <div class="grid">
+                <div class="card">Kask Seviye 3</div><div class="card">Yelek Seviye 3</div><div class="card">Med Kit</div><div class="card">Adrenalin</div>
+            </div>
+        </section>
+
+        <section id="report">
+            <h2 style="text-align:center; color:#ff4444; margin-bottom:40px; font-size: 35px;">HİLEBİLDİR / RAPORLA</h2>
+            <div class="report-container">
+                <p style="text-align:center; margin-bottom:20px; color:#aaa;">Adaleti sağlamak için hileciyi ihbar et!</p>
+                <input type="text" id="suspectName" placeholder="Şüpheli Oyuncu Adı veya ID">
+                <select id="violation">
+                    <option value="aim">Otomatik Nişan (Aimbot)</option>
+                    <option value="wall">Duvar Arkası Görme (Wallhack)</option>
+                    <option value="speed">Hız Hilesi (Speedhack)</option>
+                    <option value="other">Diğer İhlaller</option>
+                </select>
+                <button class="report-btn" onclick="sendFakeReport()">RAPORU GÖNDER</button>
+                <p id="successMsg" style="display:none; color:#4CAF50; text-align:center; margin-top:20px; font-weight:bold;">Rapor başarıyla merkeze iletildi! Ban çekici yolda...</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="authModal" class="modal">
+        <div class="modal-box">
+            <h3 id="modalTitle" style="text-align:center; margin-bottom:20px;">GİRİŞ YAP</h3>
+            <div id="regFields" style="display:none;"><input type="text" placeholder="Kullanıcı Adı"></div>
+            <input type="email" placeholder="E-posta Adresi">
+            <input type="password" placeholder="Şifre">
+            
+            <div class="modal-footer">
+                <span class="close-x" onclick="closeModal()">×</span>
+                <button class="submit-btn" onclick="closeModal()">TAMAM</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 pubgcakmasite | Tüm Hakları Sende Saklıdır.</p>
+    </footer>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function openModal(type) {
+            document.getElementById('authModal').style.display = 'flex';
+            document.getElementById('modalTitle').innerText = type === 'signup' ? 'KAYIT OL' : 'GİRİŞ YAP';
+            document.getElementById('regFields').style.display = type === 'signup' ? 'block' : 'none';
+        }
+
+        function closeModal() {
+            document.getElementById('authModal').style.display = 'none';
+        }
+
+        function sendFakeReport() {
+            const name = document.getElementById('suspectName').value;
+            if(name.trim() === "") {
+                alert("Lütfen bir isim yaz!");
+                return;
+            }
+            document.getElementById('successMsg').style.display = 'block';
+            setTimeout(() => {
+                alert(name + " için inceleme kaydı oluşturuldu!");
+                document.getElementById('successMsg').style.display = 'none';
+                document.getElementById('suspectName').value = "";
+            }, 2500);
+        }
+
+        // Modal dışına tıklayınca kapat
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('authModal')) closeModal();
+        }
+    </script>
+</body>
+</html>
